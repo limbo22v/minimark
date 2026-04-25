@@ -1,0 +1,17 @@
+pip install fastapi uvicorn sqlmodel jinja2 python-multipart pillow qrcode[pil]
+
+1.ໄປທີ່ Start > ພິມ Windows Defender Firewall with Advanced Security.
+2.ເລືອກ Inbound Rules > New Rule.
+3.ເລືອກ Port > ໃສ່ເລກ 8000 ໃນປ່ອງ Specific local ports.
+4.ກົດ Allow the connection ແລະ Next ໄປຈົນຈົບ.
+
+@echo off
+cd /d C:\MiniMart_System
+uvicorn main:app --host 0.0.0.0 --port 8000
+pause
+
+Save ໄຟລ໌ແລ້ວປ່ຽນຊື່ເປັນ Start_MiniMart.bat
+
+ຢູ່ເຄື່ອງ PC ຫຼັກ: ເປີດ Browser ແລ້ວພິມ localhost:8000.
+
+ຢູ່ມືຖື/Tablet ໃນຮ້ານ: ຕໍ່ WiFi ດຽວກັນ ແລ້ວພິມ IP ຂອງເຄື່ອງ PC ເຊັ່ນ: http://192.168.1.15:8000.

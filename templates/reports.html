@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="lo">
+
+<head>
+    <meta charset="UTF-8">
+    <title>ລາຍງານການຂາຍ - MiniMart</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', sans-serif;
+            background-color: #f8f9fa;
+        }
+
+        .card {
+            border-radius: 15px;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body class="py-4">
+
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold text-dark">📊 ລາຍງານ ແລະ ການວິເຄາະ</h2>
+            <a href="/" class="btn btn-outline-primary btn-sm">🏠 ກັບໜ້າຫຼັກ</a>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-6">
+                <div class="card bg-primary text-white p-4 shadow-sm">
+                    <h5 class="small opacity-75">💰 ຍອດຂາຍມື້ນີ້</h5>
+                    <h1 class="fw-bold mb-0">{{ "{:,.0f}".format(total_today) }} <small class="fs-6">ກີບ</small></h1>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card bg-dark text-white p-4 shadow-sm">
+                    <h5 class="small opacity-75">📅 ຍອດຂາຍເດືອນນີ້</h5>
+                    <h1 class="fw-bold mb-0">{{ "{:,.0f}".format(total_month) }} <small class="fs-6">ກີບ</small></h1>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card bg-white p-4 shadow-sm h-100">
+                    <h5 class="fw-bold mb-4 text-primary">📈 ທ່າອ່ຽງຍອດຂາຍ 7 ວັນຍ້ອນຫຼັງ</h5>
+                    <canvas id="salesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card bg-white p-4 shadow-sm h-100">
+                    <h5 class="fw-bold mb-4 text-success">🏆 5 ອັນດັບສິນຄ້າຂາຍດີ</h5>
+                    <canvas id="topProductsChart"></canvas>
+                    <div class="mt-4">
+                        <ul class="list-group list-group-flush small">
+                            {% for i in range(top_labels|length) %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                {{ top_labels[i] }}
+                                <span class="badge bg-success rounded-pill">{{ top_data[i] }} ຊິ້ນ</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Chart 1: Daily Sales ---
+        new Chart(document.getElementById('salesChart'), {
+            type: 'line',
+            data: {
+                labels: {{ labels_7days | safe }},
+            datasets: [{
+                label: 'ຍອດຂາຍ (ກີບ)',
+                data: {{ data_7days | safe }},
+            borderColor: '#0d6efd',
+            backgroundColor: 'rgba(13, 110, 253, 0.1)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 5
+            }]
+        },
+            options: {
+            responsive: true,
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+
+        // --- Chart 2: Top Products ---
+        new Chart(document.getElementById('topProductsChart'), {
+            type: 'doughnut',
+            data: {
+                labels: {{ top_labels | safe }},
+            datasets: [{
+                data: {{ top_data | safe }},
+            backgroundColor: ['#198754', '#ffc107', '#0dcaf0', '#6610f2', '#fd7e14']
+            }]
+        },
+            options: {
+            responsive: true,
+            plugins: { legend: { position: 'bottom' } }
+        }
+    });
+    </script>
+
+</body>
+
+</html>
